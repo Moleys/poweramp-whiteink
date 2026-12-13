@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  This file is what makes the APK a Poweramp skin: Poweramp reads the
+  com.maxmpz.PowerampSkins meta-data, parses this XML and lists every <skin>.
+
+  targetBuild tells Poweramp which build the skin was authored against; it lets
+  Poweramp skip compatibility shims meant for old skins. The bundled reference
+  resources are build 1039. Lower it (e.g. 1003) if you want to support older
+  Poweramp builds, and re-test.
+-->
+<skins targetBuild="1039">
+
+    <skin
+        name="@string/skin_name"
+        author="@string/skin_author"
+        description="@string/skin_description"
+        style="@style/WhiteInk"
+        allowNewPadding="true">
+
+        <category name="@string/opt_category_look">
+
+            <!-- Text size presets. A pref-linked <seekbar> would be nicer, but it
+                 needs a resolved @id inside this XML file; plain aapt2 encodes that
+                 as a dynamic reference, so we ship fixed presets instead. -->
+            <multiSwitch
+                key="text_size"
+                name="@string/opt_text_size"
+                summary="@string/opt_text_size_summary">
+
+                <option
+                    name="@string/opt_text_large"
+                    overlapStyle="" />
+                <option
+                    name="@string/opt_text_xl"
+                    overlapStyle="@style/WhiteInk_TextXL" />
+                <option
+                    name="@string/opt_text_xxl"
+                    overlapStyle="@style/WhiteInk_TextXXL" />
+            </multiSwitch>
+
+            <multiSwitch
+                key="separators"
+                name="@string/opt_separators"
+                summary="@string/opt_separators_summary">
+
+                <option
+                    name="@string/opt_sep_black"
+                    overlapStyle="" />
+                <option
+                    name="@string/opt_sep_grey"
+                    overlapStyle="@style/WhiteInk_SeparatorsSoft" />
+                <option
+                    name="@string/opt_sep_none"
+                    overlapStyle="@style/WhiteInk_SeparatorsNone" />
+            </multiSwitch>
+
+            <multiSwitch
+                key="ink"
+                name="@string/opt_ink"
+                summary="@string/opt_ink_summary">
+
+                <option
+                    name="@string/opt_ink_grey"
+                    overlapStyle="" />
+                <option
+                    name="@string/opt_ink_black"
+                    overlapStyle="@style/WhiteInk_InkFull" />
+            </multiSwitch>
+
+            <!-- Poweramp's own style: replaces the animated wave seek bar with a
+                 plain line. On e-ink this removes a full-width repaint per frame. -->
+            <option
+                key="static_seekbar"
+                name="@string/opt_static_seekbar"
+                summary="@string/opt_static_seekbar_summary"
+                overlapStyle="@com.maxmpz.audioplayer:style/ActivityTheme_Whitepro_StaticSeekbar"
+                checkedByDefault="true" />
+
+            <!-- Off by default: the blurred cover forces a full-screen repaint on
+                 every track change and washes out to grey on e-ink. -->
+            <option
+                key="art_bg"
+                name="@string/opt_art_bg"
+                summary="@string/opt_art_bg_summary"
+                overlapStyle="@style/WhiteInk_TopListWidget_ArtBg"
+                checkedByDefault="false" />
+        </category>
+
+        <msg
+            line1="@string/msg_tips_line1"
+            smallLine1="@string/msg_tips_small1"
+            smallLine2="@string/msg_tips_small2"
+            smallLine3="@string/msg_tips_small3" />
+    </skin>
+
+</skins>

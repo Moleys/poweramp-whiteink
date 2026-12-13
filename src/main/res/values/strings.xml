@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">White Ink — Poweramp skin</string>
+
+    <string name="skin_name">White Ink</string>
+    <string name="skin_author">White Ink</string>
+    <string name="skin_description">Pure white / pure black Poweramp skin built for e-ink screens: flat surfaces, no blur or transparency, square corners, heavier rules and a larger type scale.</string>
+
+    <!-- skin options -->
+    <string name="opt_category_look">E-ink</string>
+    <string name="opt_text_size">Text size</string>
+    <string name="opt_text_size_summary">Text size in the player and all lists</string>
+
+    <string name="opt_text_large">Large (default)</string>
+    <string name="opt_text_xl">Extra large</string>
+    <string name="opt_text_xxl">Huge</string>
+    <string name="opt_separators">List rules</string>
+    <string name="opt_separators_summary">Divider strength. Solid black rules read best on e-ink.</string>
+    <string name="opt_sep_black">Black</string>
+    <string name="opt_sep_grey">Grey</string>
+    <string name="opt_sep_none">None</string>
+
+    <string name="opt_ink">Secondary text</string>
+    <string name="opt_ink_summary">Artist / meta line contrast</string>
+    <string name="opt_ink_grey">Dark grey</string>
+    <string name="opt_ink_black">Pure black</string>
+
+    <string name="opt_static_seekbar">Static seek bar</string>
+    <string name="opt_static_seekbar_summary">Plain line instead of the animated wave. Strongly recommended: the wave repaints the whole row on every frame.</string>
+
+    <string name="opt_art_bg">Album art background</string>
+    <string name="opt_art_bg_summary">Blurred cover behind the player and lists. Off = flat white, fewer full-screen repaints.</string>
+
+    <string name="msg_tips_line1">E-ink checklist</string>
+    <string name="msg_tips_small1">Poweramp → Settings → Look and Feel → Skin → White Ink, then set Settings Theme to Light too.</string>
+    <string name="msg_tips_small2">Turn off album-art animation (Look and Feel → Player UI) and “Animate Long Labels”.</string>
+    <string name="msg_tips_small3">On Boox / Hisense, add Poweramp to App Optimisation, pick a Regal/Fast refresh mode and raise the system font size if 115% is not enough.</string>
+
+    <!-- info activity -->
+    <string name="info_title">White Ink</string>
+    <string name="info_subtitle">A white, high-contrast skin for Poweramp v3, tuned for e-ink screens.</string>
+    <string name="info_body">Flat white paper, pure black ink, no blur or translucency, square corners, black rules and a larger type scale.
+
+Apply it below, or pick it manually in Poweramp: Settings → Look and Feel → Skin → White Ink.</string>
+    <string name="info_apply">Apply White Ink in Poweramp</string>
+    <string name="info_open_settings">Open Poweramp skin settings</string>
+    <string name="info_note">Sideloaded builds show as [unverified] in Poweramp’s skin picker: options are not persisted and the skin is auto-deselected after 48 h. See README for the allowlist route.</string>
+    <string name="info_poweramp_missing">Poweramp (com.maxmpz.audioplayer) is not installed.</string>
+</resources>

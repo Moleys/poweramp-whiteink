@@ -1,0 +1,5 @@
+# Only needed for the Gradle / Android Studio build path.
+# Point this at your Poweramp APK, or at the resources-only APK shipped by the
+# Poweramp skin SDK (Poweramp-build-XXXX-resources.zip). The build script falls
+# back to ../paapi/Poweramp-build-1039-resources.zip when this is absent.
+#poweramp.apk=/path/to/Poweramp-build-1039-resources.zip

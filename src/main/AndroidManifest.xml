@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.poweramp.v3.skins.whiteink"
+    android:versionCode="5"
+    android:versionName="1.4">
+
+    <!-- Android 11+ package visibility: lets the skin find Poweramp and lets
+         Poweramp find the skin (SKIN_MAIN action below). -->
+    <queries>
+        <intent>
+            <action android:name="com.maxmpz.audioplayer.API_COMMAND" />
+        </intent>
+        <package android:name="com.maxmpz.audioplayer" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <!-- This is the whole skin contract: Poweramp parses @xml/skins -->
+        <meta-data
+            android:name="com.maxmpz.PowerampSkins"
+            android:resource="@xml/skins" />
+
+        <activity
+            android:name=".SkinInfoActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <!-- Required so Poweramp can discover the skin on Android 11+ -->
+                <action android:name="com.maxmpz.audioplayer.SKIN_MAIN" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

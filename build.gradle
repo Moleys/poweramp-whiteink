@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.poweramp.v3.skins.whiteink'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.poweramp.v3.skins.whiteink'
+        minSdk 21
+        targetSdk 29
+        versionCode 5
+        versionName "1.4"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        // The skin links against Poweramp's resources: every parent style and every
+        // com.maxmpz.audioplayer: attribute comes from that APK.
+        def localProps = new Properties()
+        def lp = rootProject.file('local.properties')
+        if (lp.exists()) {
+            lp.withInputStream { localProps.load(it) }
+        }
+        def paResources = localProps['poweramp.apk'] ?: '../paapi/Poweramp-build-1039-resources.zip'
+
+        def params = ['--package-id', '0x80', '-I', paResources]
+
+        def ids = new File(projectDir, 'stable-ids.txt')
+        if (ids.exists()) {
+            params.addAll(['--stable-ids', ids.absolutePath])
+        }
+        params.addAll(['--emit-ids', ids.absolutePath])
+
+        additionalParameters = params
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        disable 'ResAuto', 'MissingTranslation', 'ExtraTranslation'
+    }
+}

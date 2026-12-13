@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Library category icon forced to ink. The glyph mask (playlists_alt) ships inside the
+     Poweramp APK; Poweramp ships this same bitmap wrapped in @drawable/playlists_colored
+     with a colour tint, which greys out to mud on a 16-level e-ink panel. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@com.maxmpz.audioplayer:drawable/playlists_alt"
+    android:tint="#FF000000" />

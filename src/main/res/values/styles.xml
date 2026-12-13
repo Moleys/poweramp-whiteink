@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  White Ink - Poweramp v3 skin theme.
+
+  How a Poweramp skin works (short version):
+  * Poweramp loads this APK's resources and applies @style/WhiteInk on top of its
+    own activity theme. The order at runtime is:
+        BasePoweruiStyles -> TopPoweruiStyles -> Poweramp default (Light) theme
+        -> WhiteInk -> Poweramp globalOption styles -> skin options (skins.xml)
+  * We derive from com.maxmpz.audioplayer:style/Base_ActivityTheme_Default,
+    Poweramp's LIGHT theme, and only override what e-ink needs.
+  * Every Poweramp attribute must carry the com.maxmpz.audioplayer: prefix;
+    android: attributes stay unprefixed.
+  * Every overridden style must derive from the matching Poweramp style,
+    otherwise a Poweramp update silently breaks the skin.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Theme of the skin's own info activity. Unrelated to the Poweramp skin. -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.DarkActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorPrimary">@color/paper</item>
+        <item name="android:colorPrimaryDark">@color/ink</item>
+        <item name="android:colorAccent">@color/ink</item>
+    </style>
+
+    <!-- ================================================================= -->
+    <!-- The skin theme                                                    -->
+    <!-- ================================================================= -->
+    <style name="WhiteInk" parent="com.maxmpz.audioplayer:style/Base_ActivityTheme_Default">
+
+        <!-- ===================== surfaces: paper ===================== -->
+        <!-- colorAABgColor is the real application background: Poweramp paints it
+             on the Milk widget that spans the whole screen (main player and the
+             library both use it). colorBgPrimary feeds panels and buttons. -->
+        <item name="com.maxmpz.audioplayer:colorBgPrimary">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorBgPrimaryAlpha">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorBgPlayerButton">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorBgLessAlpha">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorBgPrimaryStrictAlpha">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorAABgColor">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorBgLight">@color/paper_alt</item>
+        <item name="com.maxmpz.audioplayer:colorBgCheckedLight">@color/highlight</item>
+        <item name="com.maxmpz.audioplayer:colorBgPositive">@color/highlight</item>
+        <item name="com.maxmpz.audioplayer:colorItemPlayingMark">@color/playing</item>
+        <item name="com.maxmpz.audioplayer:colorDraggedBg">@color/highlight</item>
+        <item name="com.maxmpz.audioplayer:colorScrollPopupBg">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorBgHelp">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorBgHelpEnd">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorTextBgAlpha">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorShade">@color/scrim</item>
+
+        <!-- ===================== ink ===================== -->
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_secondary</item>
+        <item name="android:textColorTertiary">@color/ink_secondary</item>
+        <!-- IMPORTANT: Poweramp paints everything that normally sits on top of the
+             album art with ?android:textColorPrimaryInverse (player title, artist
+             line, elapsed/duration, grid labels, list header). Because this skin
+             removes the album-art background, "inverse" now sits on white paper,
+             so it has to be ink - not white, which made the title unreadable. -->
+        <item name="android:textColorPrimaryInverse">@color/ink</item>
+
+        <item name="com.maxmpz.audioplayer:colorTrackMeta">@color/ink_secondary</item>
+        <item name="com.maxmpz.audioplayer:colorTrackNum">@color/ink_secondary</item>
+        <item name="com.maxmpz.audioplayer:colorMetaInfo">@color/ink_secondary</item>
+        <item name="com.maxmpz.audioplayer:colorPlaceholder">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorLessContrast">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorLessContrastRipple">@color/ink_disabled</item>
+        <item name="com.maxmpz.audioplayer:colorTextDisabled">@color/ink_disabled</item>
+        <item name="com.maxmpz.audioplayer:colorTextDisabledSecondary">@color/ink_disabled</item>
+        <item name="com.maxmpz.audioplayer:colorOnAABg">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorOnAABgLessContrast">@color/ink_secondary</item>
+
+        <!-- The Light theme ships black icon drawables, so no tinting is needed;
+             these values only matter where Poweramp tints generated icons. -->
+        <item name="com.maxmpz.audioplayer:colorIconPrimary">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorIconPrimaryForced">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorIconLessContrast">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorIconInverse">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorIconInverseForced">@color/ink</item>
+
+        <!-- "inverse" surfaces (the pills behind those labels, BlackButtonBase, …)
+             become paper too; their content is ink via textColorPrimaryInverse. -->
+        <item name="com.maxmpz.audioplayer:colorInverse">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorBgInverse">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorBgInverseChecked">@color/highlight</item>
+        <item name="com.maxmpz.audioplayer:colorIconDisabled">@color/ink_disabled</item>
+
+        <!-- ===================== rules and structure ===================== -->
+        <item name="com.maxmpz.audioplayer:colorSeparator">@color/rule</item>
+        <item name="com.maxmpz.audioplayer:colorSeparatorLight">@color/rule</item>
+        <item name="com.maxmpz.audioplayer:colorStroke">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorStrokeHelp">@color/ink</item>
+
+        <!-- ===================== controls ===================== -->
+        <item name="com.maxmpz.audioplayer:colorPrimary">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorAccent">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorControlNormal">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorControlActivated">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorControlHighlight">#33000000</item>
+        <item name="com.maxmpz.audioplayer:colorSeekbarThumb">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorSeekbarBg">@color/rule_soft</item>
+        <item name="com.maxmpz.audioplayer:colorSeekbarProgress">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorWaveseekTint">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorPlaybackRipple">@color/ink_disabled</item>
+        <item name="com.maxmpz.audioplayer:colorBgSeekbarLine">@color/rule_soft</item>
+
+        <!-- ===================== fast scroller / A-Z index ===================== -->
+        <item name="com.maxmpz.audioplayer:colorFastScroller">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorFastScrollerPressed">@color/ink_secondary</item>
+        <item name="com.maxmpz.audioplayer:colorFastScrollerTrack">#FFDDDDDD</item>
+        <item name="com.maxmpz.audioplayer:colorAZBg">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorAZPressed">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorAZSeparator">@color/rule</item>
+
+        <!-- ===================== equalizer: black curves on paper ===================== -->
+        <item name="com.maxmpz.audioplayer:colorFrs">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorFrsBackline">@color/ink_disabled</item>
+        <item name="com.maxmpz.audioplayer:colorFrsTone">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorFrsToneFill">#FFE6E6E6</item>
+        <item name="com.maxmpz.audioplayer:colorFrsSelectionBg">@color/highlight</item>
+        <item name="com.maxmpz.audioplayer:colorFrsSelectionBgPressed">@color/rule_soft</item>
+        <item name="com.maxmpz.audioplayer:colorFrsSelectionBgRipple">@color/ink_disabled</item>
+        <item name="com.maxmpz.audioplayer:colorEqKnobsLines1">@color/rule_soft</item>
+        <item name="com.maxmpz.audioplayer:colorEqKnobsLines2">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorLimiterActiveBg">#FFE6E6E6</item>
+
+        <!-- ===================== icon set: ink only ===================== -->
+        <!-- Poweramp's Light theme tints the library category glyphs with a
+             different colour each (blue for albums, violet for artists, …). On a
+             greyscale panel those collapse into similar mid-greys, so the skin
+             repoints every category icon at the same mask, tinted pure black.
+             The masks are @com.maxmpz.audioplayer:drawable/*_alt — the untinted
+             source of Poweramp's own *_colored wrappers. -->
+        <item name="com.maxmpz.audioplayer:all_songs">@drawable/whiteink_icon_all_songs</item>
+        <item name="com.maxmpz.audioplayer:folders">@drawable/whiteink_icon_folders</item>
+        <item name="com.maxmpz.audioplayer:folders_hier">@drawable/whiteink_icon_folders_hier</item>
+        <item name="com.maxmpz.audioplayer:albums">@drawable/whiteink_icon_albums</item>
+        <item name="com.maxmpz.audioplayer:albums_by_artist">@drawable/whiteink_icon_albums_by_artist</item>
+        <item name="com.maxmpz.audioplayer:artists">@drawable/whiteink_icon_artists</item>
+        <item name="com.maxmpz.audioplayer:album_artists">@drawable/whiteink_icon_album_artists</item>
+        <item name="com.maxmpz.audioplayer:composers">@drawable/whiteink_icon_composers</item>
+        <item name="com.maxmpz.audioplayer:playlists">@drawable/whiteink_icon_playlists</item>
+        <item name="com.maxmpz.audioplayer:genres">@drawable/whiteink_icon_genres</item>
+        <item name="com.maxmpz.audioplayer:years">@drawable/whiteink_icon_years</item>
+        <item name="com.maxmpz.audioplayer:queue">@drawable/whiteink_icon_queue</item>
+        <item name="com.maxmpz.audioplayer:top_rated">@drawable/whiteink_icon_top_rated</item>
+        <item name="com.maxmpz.audioplayer:low_rated">@drawable/whiteink_icon_low_rated</item>
+        <item name="com.maxmpz.audioplayer:most_played">@drawable/whiteink_icon_most_played</item>
+        <item name="com.maxmpz.audioplayer:recently_played">@drawable/whiteink_icon_recently_played</item>
+        <item name="com.maxmpz.audioplayer:recently_added">@drawable/whiteink_icon_recently_added</item>
+        <item name="com.maxmpz.audioplayer:long_files">@drawable/whiteink_icon_long_files</item>
+        <item name="com.maxmpz.audioplayer:streams">@drawable/whiteink_icon_streams</item>
+        <item name="com.maxmpz.audioplayer:bookmarks">@drawable/whiteink_icon_bookmarks</item>
+        <item name="com.maxmpz.audioplayer:raw_file">@drawable/whiteink_icon_raw_file</item>
+
+        <!-- ===================== navbar ===================== -->
+        <item name="com.maxmpz.audioplayer:colorBgNavbar">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorBgTransparentNavbar">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:colorNavbarIcons">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorNavbarIconsLessContrast">@color/ink_secondary</item>
+
+        <!-- ===================== system bars: opaque white ===================== -->
+        <!-- Opaque colors keep Poweramp from drawing under the bars, which it
+             does whenever the color has alpha. -->
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="com.maxmpz.audioplayer:statusBarBg">@color/paper</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:navigationBarBg">@color/paper</item>
+        <item name="com.maxmpz.audioplayer:windowLightNavigationBar">true</item>
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorEdgeEffect">#0000</item>
+
+        <!-- Modern framework switches (ignored below their API level). All four
+             exist because e-ink turns subtle system chrome into visible grey:
+             force-dark would invert our paper theme, the nav bar contrast scrim
+             paints a grey stripe under a white navbar, and the divider is a
+             hairline that dithers badly. -->
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:navigationBarDividerColor">#00000000</item>
+
+        <!-- ===================== flatness: no shadows ===================== -->
+        <!-- All of these are real drop shadows in the Light theme. On a 16 level
+             greyscale panel they become grey halos that ghost when scrolling. -->
+        <item name="com.maxmpz.audioplayer:control_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:popup_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:bar_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:toast_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:bottom_toolbar_buttons_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:bottom_toolbar_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:navbar_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:aa_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:grid_aa_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:list_aa_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:over_aa_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:item_ontop_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:dialogFrame_elevation">0dp</item>
+        <item name="com.maxmpz.audioplayer:modal_translationZ">0dp</item>
+
+        <!-- ===================== flatness: square corners ===================== -->
+        <item name="com.maxmpz.audioplayer:corners_popup">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_navbar">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_searchbar">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_medium">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_medium_plus">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_medium_minus">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_large">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_small">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_mini">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_nav_button">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_text_bg">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_toast">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_generic">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_small_labels">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_equ_frs">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_eq_label_bg">0dp</item>
+
+        <!-- album art: square, so no anti-aliased grey fringe around the cover -->
+        <item name="com.maxmpz.audioplayer:corners_aa_tracks">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_tracks_zoomed">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_tracks_grid">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_tracks_grid_zoomed">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_tracks_small">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_albums">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_albums_zoomed">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_albums_grid">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_albums_grid_zoomed">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_other">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_other_zoomed">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_other_grid">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_other_grid_zoomed">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_aa_scene_aa">0dp</item>
+        <item name="com.maxmpz.audioplayer:corners_miniplayer_aa">0dp</item>
+
+        <!-- ===================== flatness: no album art background ===================== -->
+        <!-- The only reliable switch is listMilkMode=none (Poweramp lets user prefs
+             override the blur attrs). It stops Poweramp painting the blurred /
+             zoomed cover behind the player and the library, so both stay plain
+             colorAABgColor. The aaEffect* overrides below are belt and braces. -->
+        <item name="com.maxmpz.audioplayer:TopListWidget">@style/WhiteInk_TopListWidget</item>
+        <item name="com.maxmpz.audioplayer:aaEffectReadable">@style/WhiteInk_AA_Readable</item>
+        <item name="com.maxmpz.audioplayer:aaEffectList">@style/WhiteInk_AA_List</item>
+        <item name="com.maxmpz.audioplayer:aaAllowBgGradientForList">false</item>
+        <item name="com.maxmpz.audioplayer:lyricsPrevAlpha">0.35</item>
+        <item name="com.maxmpz.audioplayer:lyricsNextAlpha">0.65</item>
+
+        <!-- ===================== breathing room ===================== -->
+        <!-- Lowest risk way to grow list rows. Do not touch itemSize*. -->
+        <item name="com.maxmpz.audioplayer:ItemTrackTitle_paddingTB">11dp</item>
+        <item name="com.maxmpz.audioplayer:ItemTrackLine2_paddingTB">6dp</item>
+
+        <!-- ===================== type scale ===================== -->
+        <!-- Poweramp item titles are 16.5dp * 0.9 scale: too small on e-ink, so
+             the text appearances below are re-derived with larger fixed sizes. -->
+        <item name="com.maxmpz.audioplayer:ItemTrackTitle_Text">@style/WhiteInk_ItemTrackTitle_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemTrackLine2_Text">@style/WhiteInk_ItemTrackLine2_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemTrackMeta_Text">@style/WhiteInk_ItemTrackMeta_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemTrackNum_Text">@style/WhiteInk_ItemTrackNum_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemTextLine2_Text">@style/WhiteInk_ItemTextLine2_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemGenericTitle_Text">@style/WhiteInk_ItemGenericTitle_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemGenericLine2_Text">@style/WhiteInk_ItemGenericLine2_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemPopupSimpleTitle_Text">@style/WhiteInk_ItemPopupSimpleTitle_Text</item>
+        <item name="com.maxmpz.audioplayer:PopupMenuItem_Text">@style/WhiteInk_PopupMenuItem_Text</item>
+        <item name="com.maxmpz.audioplayer:SelectionMenu_Text">@style/WhiteInk_SelectionMenu_Text</item>
+        <item name="com.maxmpz.audioplayer:TopTrackElapsedDuration_Text">@style/WhiteInk_TopTrackElapsedDuration_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemLyricsTitle_Text">@style/WhiteInk_ItemLyricsTitle_Text</item>
+    </style>
+
+    <!-- ================================================================= -->
+    <!-- Flat list / player background (see listMilkMode above)            -->
+    <!-- ================================================================= -->
+    <style name="WhiteInk_TopListWidget" parent="com.maxmpz.audioplayer:TopListWidget">
+        <!-- 0 = "no any AA images are applied to the background" -->
+        <item name="com.maxmpz.audioplayer:listMilkMode">none</item>
+    </style>
+
+    <!-- Opt-in: give the blurred cover background back. It also restores the
+         original "content over artwork" palette, otherwise the player title would
+         be ink on a dark blurred cover. This is the pairing Poweramp's Light theme
+         ships by default. -->
+    <style name="WhiteInk_TopListWidget_ArtBg" parent="com.maxmpz.audioplayer:TopListWidget">
+        <item name="android:textColorPrimaryInverse">@android:color/white</item>
+        <item name="com.maxmpz.audioplayer:colorIconInverse">@android:color/white</item>
+        <item name="com.maxmpz.audioplayer:colorIconInverseForced">@android:color/white</item>
+        <item name="com.maxmpz.audioplayer:colorInverse">@android:color/white</item>
+        <item name="com.maxmpz.audioplayer:colorBgInverse">@android:color/black</item>
+        <item name="com.maxmpz.audioplayer:colorBgInverseChecked">@android:color/black</item>
+        <item name="com.maxmpz.audioplayer:colorOnAABg">@android:color/white</item>
+        <item name="com.maxmpz.audioplayer:colorOnAABgLessContrast">#EEEEEE</item>
+        <item name="com.maxmpz.audioplayer:colorTextBgAlpha">#C8000000</item>
+    </style>
+
+    <!-- ================================================================= -->
+    <!-- AA background effects: neutral, i.e. the cover stays a still image -->
+    <!-- ================================================================= -->
+    <style name="WhiteInk_AA_Readable">
+        <item name="com.maxmpz.audioplayer:aaBlurIntensity">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurSaturation">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurScaleSize">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurPinLight">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurLighten">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurDarken">1</item>
+    </style>
+
+    <style name="WhiteInk_AA_List">
+        <item name="com.maxmpz.audioplayer:aaBlurIntensity">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurSaturation">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurScaleSize">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurPinLight">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurLighten">1</item>
+        <item name="com.maxmpz.audioplayer:aaBlurDarken">1</item>
+    </style>
+
+    <!-- ================================================================= -->
+    <!-- Text appearances: "Large" default                                 -->
+    <!-- ================================================================= -->
+    <style name="WhiteInk_ItemTrackTitle_Text" parent="com.maxmpz.audioplayer:ItemTrackTitle_Text">
+        <item name="android:textSize">19.5dp</item>
+    </style>
+    <style name="WhiteInk_ItemTrackLine2_Text" parent="com.maxmpz.audioplayer:ItemTrackLine2_Text">
+        <item name="android:textSize">16dp</item>
+    </style>
+    <style name="WhiteInk_ItemTrackMeta_Text" parent="com.maxmpz.audioplayer:ItemTrackMeta_Text">
+        <item name="android:textSize">13dp</item>
+    </style>
+    <style name="WhiteInk_ItemTrackNum_Text" parent="com.maxmpz.audioplayer:ItemTrackNum_Text">
+        <item name="android:textSize">16dp</item>
+    </style>
+    <style name="WhiteInk_ItemTextLine2_Text" parent="com.maxmpz.audioplayer:ItemTextLine2_Text">
+        <item name="android:textSize">13dp</item>
+    </style>
+    <style name="WhiteInk_ItemGenericTitle_Text" parent="com.maxmpz.audioplayer:ItemGenericTitle_Text">
+        <item name="android:textSize">15dp</item>
+    </style>
+    <style name="WhiteInk_ItemGenericLine2_Text" parent="com.maxmpz.audioplayer:ItemGenericLine2_Text">
+        <item name="android:textSize">13.5dp</item>
+    </style>
+    <style name="WhiteInk_ItemPopupSimpleTitle_Text" parent="com.maxmpz.audioplayer:ItemPopupSimpleTitle_Text">
+        <item name="android:textSize">17dp</item>
+    </style>
+    <style name="WhiteInk_PopupMenuItem_Text" parent="com.maxmpz.audioplayer:PopupMenuItem_Text">
+        <item name="android:textSize">18dp</item>
+    </style>
+    <style name="WhiteInk_SelectionMenu_Text" parent="com.maxmpz.audioplayer:SelectionMenu_Text">
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="WhiteInk_TopTrackElapsedDuration_Text" parent="com.maxmpz.audioplayer:TopTrackElapsedDuration_Text">
+        <item name="android:textSize">16dp</item>
+    </style>
+    <style name="WhiteInk_ItemLyricsTitle_Text" parent="com.maxmpz.audioplayer:ItemLyricsTitle_Text">
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <!-- ================================================================= -->
+    <!-- Text appearances: "Extra large" preset                           -->
+    <!-- ================================================================= -->
+    <style name="WhiteInk_XL_ItemTrackTitle_Text" parent="com.maxmpz.audioplayer:ItemTrackTitle_Text">
+        <item name="android:textSize">22dp</item>
+    </style>
+    <style name="WhiteInk_XL_ItemTrackLine2_Text" parent="com.maxmpz.audioplayer:ItemTrackLine2_Text">
+        <item name="android:textSize">18dp</item>
+    </style>
+    <style name="WhiteInk_XL_ItemTrackMeta_Text" parent="com.maxmpz.audioplayer:ItemTrackMeta_Text">
+        <item name="android:textSize">14.5dp</item>
+    </style>
+    <style name="WhiteInk_XL_ItemGenericTitle_Text" parent="com.maxmpz.audioplayer:ItemGenericTitle_Text">
+        <item name="android:textSize">17dp</item>
+    </style>
+    <style name="WhiteInk_XL_ItemGenericLine2_Text" parent="com.maxmpz.audioplayer:ItemGenericLine2_Text">
+        <item name="android:textSize">15dp</item>
+    </style>
+    <style name="WhiteInk_XL_ItemPopupSimpleTitle_Text" parent="com.maxmpz.audioplayer:ItemPopupSimpleTitle_Text">
+        <item name="android:textSize">19dp</item>
+    </style>
+    <style name="WhiteInk_XL_PopupMenuItem_Text" parent="com.maxmpz.audioplayer:PopupMenuItem_Text">
+        <item name="android:textSize">20dp</item>
+    </style>
+
+    <style name="WhiteInk_TextXL">
+        <item name="com.maxmpz.audioplayer:ItemTrackTitle_Text">@style/WhiteInk_XL_ItemTrackTitle_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemTrackLine2_Text">@style/WhiteInk_XL_ItemTrackLine2_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemTrackMeta_Text">@style/WhiteInk_XL_ItemTrackMeta_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemGenericTitle_Text">@style/WhiteInk_XL_ItemGenericTitle_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemGenericLine2_Text">@style/WhiteInk_XL_ItemGenericLine2_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemPopupSimpleTitle_Text">@style/WhiteInk_XL_ItemPopupSimpleTitle_Text</item>
+        <item name="com.maxmpz.audioplayer:PopupMenuItem_Text">@style/WhiteInk_XL_PopupMenuItem_Text</item>
+    </style>
+
+    <!-- ================================================================= -->
+    <!-- Text appearances: "Huge" preset                                  -->
+    <!-- ================================================================= -->
+    <style name="WhiteInk_XXL_ItemTrackTitle_Text" parent="com.maxmpz.audioplayer:ItemTrackTitle_Text">
+        <item name="android:textSize">25dp</item>
+    </style>
+    <style name="WhiteInk_XXL_ItemTrackLine2_Text" parent="com.maxmpz.audioplayer:ItemTrackLine2_Text">
+        <item name="android:textSize">20.5dp</item>
+    </style>
+    <style name="WhiteInk_XXL_ItemTrackMeta_Text" parent="com.maxmpz.audioplayer:ItemTrackMeta_Text">
+        <item name="android:textSize">16dp</item>
+    </style>
+    <style name="WhiteInk_XXL_ItemGenericTitle_Text" parent="com.maxmpz.audioplayer:ItemGenericTitle_Text">
+        <item name="android:textSize">19dp</item>
+    </style>
+    <style name="WhiteInk_XXL_ItemGenericLine2_Text" parent="com.maxmpz.audioplayer:ItemGenericLine2_Text">
+        <item name="android:textSize">16.5dp</item>
+    </style>
+    <style name="WhiteInk_XXL_ItemPopupSimpleTitle_Text" parent="com.maxmpz.audioplayer:ItemPopupSimpleTitle_Text">
+        <item name="android:textSize">21dp</item>
+    </style>
+    <style name="WhiteInk_XXL_PopupMenuItem_Text" parent="com.maxmpz.audioplayer:PopupMenuItem_Text">
+        <item name="android:textSize">22dp</item>
+    </style>
+
+    <style name="WhiteInk_TextXXL">
+        <item name="com.maxmpz.audioplayer:ItemTrackTitle_Text">@style/WhiteInk_XXL_ItemTrackTitle_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemTrackLine2_Text">@style/WhiteInk_XXL_ItemTrackLine2_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemTrackMeta_Text">@style/WhiteInk_XXL_ItemTrackMeta_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemGenericTitle_Text">@style/WhiteInk_XXL_ItemGenericTitle_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemGenericLine2_Text">@style/WhiteInk_XXL_ItemGenericLine2_Text</item>
+        <item name="com.maxmpz.audioplayer:ItemPopupSimpleTitle_Text">@style/WhiteInk_XXL_ItemPopupSimpleTitle_Text</item>
+        <item name="com.maxmpz.audioplayer:PopupMenuItem_Text">@style/WhiteInk_XXL_PopupMenuItem_Text</item>
+    </style>
+
+    <!-- ================================================================= -->
+    <!-- Skin option overlays (referenced from xml/skins.xml)              -->
+    <!-- ================================================================= -->
+    <style name="WhiteInk_SeparatorsSoft">
+        <item name="com.maxmpz.audioplayer:colorSeparator">@color/rule_soft</item>
+        <item name="com.maxmpz.audioplayer:colorSeparatorLight">@color/rule_soft</item>
+    </style>
+
+    <style name="WhiteInk_SeparatorsNone">
+        <item name="com.maxmpz.audioplayer:colorSeparator">@color/rule_none</item>
+        <item name="com.maxmpz.audioplayer:colorSeparatorLight">@color/rule_none</item>
+    </style>
+
+    <style name="WhiteInk_InkFull">
+        <item name="android:textColorSecondary">@color/ink</item>
+        <item name="android:textColorTertiary">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorTrackMeta">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorTrackNum">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorMetaInfo">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorLessContrast">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorOnAABgLessContrast">@color/ink</item>
+        <item name="com.maxmpz.audioplayer:colorNavbarIconsLessContrast">@color/ink</item>
+    </style>
+
+</resources>

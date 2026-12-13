@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  White Ink — palette.
+  Keep this file tiny and semantic: every Poweramp theme attribute in styles.xml
+  points at one of these, so re-theming the skin is a 9-line edit.
+-->
+<resources>
+    <!-- paper: e-ink panels are reflective, so #FFFFFF is the panel's own white.
+         Do NOT use #FAFAFA here: it has to be quantised into the 16-level grey
+         ramp and lands as muddy light grey with less contrast for free. -->
+    <color name="paper">#FFFFFFFF</color>
+
+    <!-- a barely-there tint, only for surfaces that must read as "a box"
+         (search field, checked chips). Still one grey step, not a gradient. -->
+    <color name="paper_alt">#FFF2F2F2</color>
+
+    <!-- ink -->
+    <color name="ink">#FF000000</color>
+    <color name="ink_secondary">#FF333333</color>
+    <color name="ink_disabled">#FF808080</color>
+
+    <!-- rules / dividers -->
+    <color name="rule">#FF000000</color>
+    <color name="rule_soft">#FFB3B3B3</color>
+    <color name="rule_none">#00FFFFFF</color>
+
+    <color name="highlight">#FFD9D9D9</color>
+    <color name="playing">#FFF0F0F0</color>
+
+    <!-- dialog scrim; e-ink renders it as a flat grey wash -->
+    <color name="scrim">#66000000</color>
+</resources>

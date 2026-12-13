@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">White Ink — skin cho Poweramp</string>
+
+    <string name="skin_name">White Ink</string>
+    <string name="skin_author">White Ink</string>
+    <string name="skin_description">Skin Poweramp trắng–đen tuyệt đối, làm cho màn hình e-ink: nền phẳng, không blur/trong suốt, bo góc vuông, đường kẻ đậm, chữ lớn hơn.</string>
+
+    <!-- tuỳ chọn skin -->
+    <string name="opt_category_look">E-ink</string>
+    <string name="opt_text_size">Cỡ chữ</string>
+    <string name="opt_text_size_summary">Cỡ chữ ở trình phát và mọi danh sách</string>
+
+    <string name="opt_text_large">Lớn (mặc định)</string>
+    <string name="opt_text_xl">Rất lớn</string>
+    <string name="opt_text_xxl">Khổng lồ</string>
+    <string name="opt_separators">Đường kẻ danh sách</string>
+    <string name="opt_separators_summary">Độ đậm của đường phân cách. Kẻ đen liền đọc rõ nhất trên e-ink.</string>
+    <string name="opt_sep_black">Đen</string>
+    <string name="opt_sep_grey">Xám</string>
+    <string name="opt_sep_none">Không có</string>
+
+    <string name="opt_ink">Chữ phụ</string>
+    <string name="opt_ink_summary">Độ tương phản của dòng ca sĩ / thông tin phụ</string>
+    <string name="opt_ink_grey">Xám đậm</string>
+    <string name="opt_ink_black">Đen tuyệt đối</string>
+
+    <string name="opt_static_seekbar">Thanh seek tĩnh</string>
+    <string name="opt_static_seekbar_summary">Dùng đường kẻ thay cho dạng sóng động. Rất nên bật: dạng sóng làm cả hàng phải vẽ lại liên tục.</string>
+
+    <string name="opt_art_bg">Nền bìa album</string>
+    <string name="opt_art_bg_summary">Ảnh bìa mờ phía sau trình phát và danh sách. Tắt = nền trắng phẳng, ít phải vẽ lại toàn màn hình.</string>
+
+    <string name="msg_tips_line1">Checklist cho e-ink</string>
+    <string name="msg_tips_small1">Poweramp → Cài đặt → Look and Feel → Skin → White Ink, và đặt Settings Theme = Light.</string>
+    <string name="msg_tips_small2">Tắt animation bìa album (Look and Feel → Player UI) và “Animate Long Labels”.</string>
+    <string name="msg_tips_small3">Trên Boox / Hisense: thêm Poweramp vào App Optimisation, chọn chế độ làm mới Regal/Fast, tăng cỡ chữ hệ thống nếu 115% chưa đủ.</string>
+
+    <!-- activity -->
+    <string name="info_title">White Ink</string>
+    <string name="info_subtitle">Skin trắng, tương phản cao cho Poweramp v3, tinh chỉnh cho màn hình e-ink.</string>
+    <string name="info_body">Nền giấy trắng phẳng, mực đen tuyệt đối, không blur hay trong suốt, bo góc vuông, đường kẻ đen và cỡ chữ lớn hơn.
+
+Bấm nút bên dưới để áp dụng, hoặc chọn tay trong Poweramp: Cài đặt → Look and Feel → Skin → White Ink.</string>
+    <string name="info_apply">Áp dụng White Ink trong Poweramp</string>
+    <string name="info_open_settings">Mở cài đặt skin của Poweramp</string>
+    <string name="info_note">Bản sideload sẽ hiện [unverified] trong danh sách skin: tuỳ chọn không được lưu và skin tự bỏ chọn sau 48 giờ. Xem README để biết cách xin allowlist.</string>
+    <string name="info_poweramp_missing">Chưa cài Poweramp (com.maxmpz.audioplayer).</string>
+</resources>
