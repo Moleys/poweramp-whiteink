@@ -62,10 +62,11 @@ jobs:
         env:
           POWERAMP_APK: ${{ github.workspace }}/Poweramp-build-1039-resources.zip
         run: |
+          chmod +x scripts/build-apk.sh
           if [ "${{ github.ref_type }}" = "tag" ]; then
-            OUT_APK="$PWD/dist/WhiteInk-${GITHUB_REF_NAME}.apk" ./scripts/build-apk.sh
+            OUT_APK="$PWD/dist/WhiteInk-${GITHUB_REF_NAME}.apk" bash ./scripts/build-apk.sh
           else
-            OUT_APK="$PWD/dist/WhiteInk-dev.apk" ./scripts/build-apk.sh
+            OUT_APK="$PWD/dist/WhiteInk-dev.apk" bash ./scripts/build-apk.sh
           fi
           sha256sum dist/*.apk > dist/SHA256SUMS
 
