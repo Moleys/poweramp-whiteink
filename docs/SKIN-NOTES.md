@@ -103,7 +103,7 @@ is requested by e-mail with the package name + Play App Signing SHA-256.
 ## Testing loop
 
 ```bash
-adb install -r dist/WhiteInk-1.0.apk
+adb install -r dist/WhiteInk-1.4.apk
 # Poweramp: Settings → Misc → Always reload skin
 adb shell am start -n com.poweramp.v3.skins.whiteink/.SkinInfoActivity
 adb logcat -s Poweramp   # skin load errors are logged with detail
@@ -111,6 +111,8 @@ adb logcat -s Poweramp   # skin load errors are logged with detail
 
 `Apply Changes` in Android Studio does not reload resources reliably — do a full
 install.
+
+White Ink 1.4 has been verified working on a **BOOX Palma 2 Pro**.
 
 ## targetBuild
 

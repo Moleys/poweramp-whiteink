@@ -1,0 +1,88 @@
+name: Build & Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Cache Poweramp skin resources
+        uses: actions/cache@v4
+        with:
+          path: Poweramp-build-1039-resources.zip
+          key: poweramp-resources-1039
+
+      - name: Download Poweramp skin resources
+        run: |
+          if [ ! -f Poweramp-build-1039-resources.zip ]; then
+            curl -fL --retry 3 --retry-delay 2 \
+              -o Poweramp-build-1039-resources.zip \
+              https://raw.githubusercontent.com/maxmpz/powerampapi/master/Poweramp-build-1039-resources.zip
+          fi
+
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.SIGNING_STORE_PASS }}
+          KEY_PASS: ${{ secrets.SIGNING_KEY_PASS }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            [ -n "$STORE_PASS" ] || { echo "::error::SIGNING_STORE_PASS is required when SIGNING_KEYSTORE_BASE64 is set."; exit 1; }
+            mkdir -p keystore
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > keystore/release.keystore
+            {
+              echo "SIGNING_KEYSTORE=$PWD/keystore/release.keystore"
+              echo "SIGNING_STORE_PASS=$STORE_PASS"
+              if [ -n "$KEY_PASS" ]; then echo "SIGNING_KEY_PASS=$KEY_PASS"; fi
+              if [ -n "$KEY_ALIAS" ]; then echo "SIGNING_KEY_ALIAS=$KEY_ALIAS"; fi
+            } >> "$GITHUB_ENV"
+          else
+            echo "::warning::SIGNING_KEYSTORE_BASE64 is not set — the APK will be signed with a throwaway debug key."
+          fi
+
+      - name: Build APK
+        env:
+          POWERAMP_APK: ${{ github.workspace }}/Poweramp-build-1039-resources.zip
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            OUT_APK="$PWD/dist/WhiteInk-${GITHUB_REF_NAME}.apk" ./scripts/build-apk.sh
+          else
+            OUT_APK="$PWD/dist/WhiteInk-dev.apk" ./scripts/build-apk.sh
+          fi
+          sha256sum dist/*.apk > dist/SHA256SUMS
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WhiteInk-${{ github.run_number }}
+          path: |
+            dist/*.apk
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS
+          generate_release_notes: true

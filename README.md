@@ -7,10 +7,10 @@ corners, heavier rules and a larger type scale.
 This is a real **skin APK** (not a Poweramp mod): install it like a normal app, and Poweramp
 discovers and lists it under *Settings → Look and Feel → Skin*.
 
-> **Status:** The APK has been built and its resource structure verified with `aapt2` (link,
-> style, `xml/skins.xml`, signature). Not yet run on a real e-ink device — the build
-> environment has no device/emulator. All style behavior is based on the official Poweramp
-> *reference resources* for build 1039.
+> **Status:** Built and **tested working on a BOOX Palma 2 Pro**. The APK structure was also
+> verified with `aapt2` (link, style, `xml/skins.xml`, signature). Other e-ink devices are
+> expected to work but have not been tested yet. All style behavior is based on the official
+> Poweramp *reference resources* for build 1039.
 
 ---
 
@@ -19,7 +19,7 @@ discovers and lists it under *Settings → Look and Feel → Skin*.
 * **1.4** — built with a modern SDK (platform 36/37, `d8`), added 4 framework attributes to
   fight the system's "grey chrome" on e-ink: `forceDarkAllowed=false`,
   `windowLightNavigationBar=true`, `enforceNavigationBarContrast=false`,
-  `navigationBarDividerColor=#00000000`.
+  `navigationBarDividerColor=#00000000`. Verified working on a **BOOX Palma 2 Pro**.
 * **1.3** — **black-and-white icon set**: 21 library icons (album, artist, folder, playlist,
   genre, queue…) that Poweramp used to tint a different color each now use the original
   glyphs (`*_alt` masks) tinted pure black. See [docs/SKIN-NOTES.md](docs/SKIN-NOTES.md),
@@ -63,7 +63,7 @@ Options in the skin app: **Text size** (Large / Extra large / Huge), **List rule
 
 ```bash
 ./scripts/build-apk.sh
-# -> dist/WhiteInk-1.0.apk
+# -> dist/WhiteInk-1.4.apk
 ```
 
 The script needs: a JDK, Android build-tools (`aapt2`, `zipalign`, `apksigner`), a
@@ -85,6 +85,25 @@ poweramp.apk=/path/to/Poweramp-build-1039-resources.zip
 
 then Run. `build.gradle` already configures `androidResources.additionalParameters` exactly
 like the official sample (`-I` to Poweramp resources, `--package-id 0x80`, `stable-ids`).
+
+### Option C — GitHub Actions (release)
+
+Pushing a `v*` tag (for example `git tag v1.4.0 && git push origin v1.4.0`) runs
+[`.github/workflows/release.yml`](.github/workflows/release.yml). The workflow downloads the
+official Poweramp resources, builds the APK, attaches it plus `SHA256SUMS` to the GitHub
+Release, and uploads it as a workflow artifact. Manual runs (`workflow_dispatch`) produce an
+artifact only.
+
+The APK is signed with a throwaway debug key unless these repository secrets are configured:
+
+| Secret | Description |
+|---|---|
+| `SIGNING_KEYSTORE_BASE64` | base64 of the keystore file (`base64 -w0 keystore/release.keystore`) |
+| `SIGNING_STORE_PASS` | keystore password |
+| `SIGNING_KEY_PASS` | key password (optional, defaults to the store password) |
+| `SIGNING_KEY_ALIAS` | key alias (optional, defaults to `whiteink`) |
+
+Keep the same keystore across releases so users can update the skin without uninstalling it.
 
 ### Structure
 
@@ -108,7 +127,7 @@ docs/SKIN-NOTES.md                        technical traps when writing a skin
 ```bash
 ./scripts/install.sh                 # adb install + open the skin app
 # or
-adb install -r dist/WhiteInk-1.0.apk
+adb install -r dist/WhiteInk-1.4.apk
 ```
 
 Then: open the **White Ink → "Apply White Ink in Poweramp"** app, or in Poweramp:

@@ -3,7 +3,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APK="${1:-$HERE/dist/WhiteInk-1.0.apk}"
+APK="${1:-$HERE/dist/WhiteInk-1.4.apk}"
 
 [ -f "$APK" ] || { echo "APK not found: $APK (run scripts/build-apk.sh first)" >&2; exit 1; }
 

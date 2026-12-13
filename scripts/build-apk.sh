@@ -18,9 +18,11 @@ APP_ID="com.poweramp.v3.skins.whiteink"
 BUILD_DIR="$PROJECT_DIR/build"
 DIST_DIR="$PROJECT_DIR/dist"
 KEYSTORE_DIR="$PROJECT_DIR/keystore"
-KEYSTORE="$KEYSTORE_DIR/whiteink-debug.keystore"
-KS_PASS="whiteink"
-KS_ALIAS="whiteink"
+# CI can supply its own signing key; otherwise a throwaway debug key is generated.
+KEYSTORE="${SIGNING_KEYSTORE:-$KEYSTORE_DIR/whiteink-debug.keystore}"
+KS_PASS="${SIGNING_STORE_PASS:-whiteink}"
+KEY_PASS="${SIGNING_KEY_PASS:-$KS_PASS}"
+KS_ALIAS="${SIGNING_KEY_ALIAS:-whiteink}"
 
 log() { printf '\033[1m==>\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
@@ -146,18 +148,18 @@ cp "$BUILD_DIR/unsigned.apk" "$BUILD_DIR/unaligned.apk"
 "$ZIPALIGN" -f -p 4 "$BUILD_DIR/unaligned.apk" "$BUILD_DIR/aligned.apk"
 
 # ------------------------------------------------------------------- sign ------
-mkdir -p "$KEYSTORE_DIR"
+mkdir -p "$(dirname "$KEYSTORE")"
 if [ ! -f "$KEYSTORE" ]; then
     log "creating throwaway signing key $KEYSTORE"
-    keytool -genkeypair -keystore "$KEYSTORE" -storepass "$KS_PASS" -keypass "$KS_PASS" \
+    keytool -genkeypair -keystore "$KEYSTORE" -storepass "$KS_PASS" -keypass "$KEY_PASS" \
         -alias "$KS_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
         -dname "CN=White Ink Poweramp Skin, O=White Ink, C=VN" >/dev/null 2>&1
 fi
 
-OUT="$DIST_DIR/WhiteInk-1.4.apk"
+OUT="${OUT_APK:-$DIST_DIR/WhiteInk-1.4.apk}"
 log "apksigner sign"
 "$APKSIGNER" sign --ks "$KEYSTORE" --ks-key-alias "$KS_ALIAS" \
-    --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
+    --ks-pass "pass:$KS_PASS" --key-pass "pass:$KEY_PASS" \
     --out "$OUT" "$BUILD_DIR/aligned.apk"
 
 "$APKSIGNER" verify --print-certs "$OUT" | sed 's/^/    /'

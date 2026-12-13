@@ -2,6 +2,7 @@ build/
 dist/
 keystore/
 local.properties
+Poweramp-build-*-resources.zip
 .gradle/
 *.iml
 .idea/
